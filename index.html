@@ -105,11 +105,6 @@ section{padding:clamp(64px,9vw,120px) 0}
 .fotos .g{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:var(--raio)}
 .fotos .p{position:absolute;right:-14px;bottom:0;width:44%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--raio);border:6px solid var(--palha);box-shadow:0 14px 30px -14px rgba(58,42,29,.45)}
 .frente.inv .fotos .p{right:auto;left:-14px}
-.fotos .p.vid{aspect-ratio:9/16;width:34%;height:auto;object-fit:cover;background:var(--mata)}
-.fotos:has(.vid){padding-bottom:0;margin-bottom:0}
-.fotos:has(.vid) .g{aspect-ratio:4/3.6}
-.fotos:has(.vid) .p{bottom:-70px;right:-14px}
-.frente.inv:has(.vid){padding-bottom:clamp(90px,10vw,130px)}
 .frente .corpo>p{margin:14px 0 26px;font-size:19px;max-width:30em}
 .itens{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
 .itens li{padding:12px 0;border-top:1px solid var(--linha);font-size:17px;line-height:1.35}
@@ -165,11 +160,12 @@ section{padding:clamp(64px,9vw,120px) 0}
 .trilhas h3{margin-bottom:8px}
 .trilhas p{font-size:17px}
 
-.campo{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:clamp(16px,3vw,32px);margin-top:clamp(40px,6vw,72px);align-items:end}
+.campo{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(40px,6vw,72px)}
 .campo figure{margin:0}
-.campo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--raio)}
+.campo img,.campo video{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--raio);display:block;background:var(--mata);cursor:pointer}
+.campo img{cursor:default}
 .campo figcaption{margin-top:10px;font-size:15px;color:var(--pasto);font-weight:600}
-.campo-txt{font:700 clamp(30px,3.4vw,46px)/1 var(--display);color:var(--pasto);padding-bottom:36px}
+.campo-txt{grid-column:1/-1;font:700 clamp(30px,3.4vw,46px)/1 var(--display);color:var(--pasto);max-width:20em;margin-bottom:12px}
 
 /* IA */
 #ia{background:var(--mata);color:var(--palha);position:relative}
@@ -267,7 +263,6 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
   .numeros>div:nth-child(n+3){border-top:1px solid rgba(244,238,220,.2)}
   .trilhas{grid-template-columns:1fr}
   .campo{grid-template-columns:1fr 1fr}
-  .campo-txt{grid-column:1/-1;order:-1;padding-bottom:0}
   .selo2{right:8px}
   .intro,.frente,.frente.inv,.sistema,.sobre,.ia-grid,.contato{grid-template-columns:1fr}
   .frente.inv .fotos{order:0}
@@ -390,8 +385,8 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
         </ul>
       </div>
       <div class="fotos">
-        <img class="g" src="img/solo.jpg" alt="Solo preparado para plantio, com linhas de sulco e palhada" width="860" height="415" loading="lazy">
-        <video class="p vid" src="img/plantio.mp4" poster="img/plantio-poster.jpg" muted loop playsinline preload="none" aria-label="Plantadeira trabalhando em área de lavoura" width="540" height="960"></video>
+        <img class="g" src="img/soja-morro.jpg" alt="Lavoura de soja com o morro do Tocantins ao fundo" width="860" height="410" loading="lazy">
+        <img class="p" src="img/solo.jpg" alt="Solo preparado para plantio, com linhas de sulco e palhada" width="860" height="415" loading="lazy">
       </div>
     </article>
   </div>
@@ -459,9 +454,11 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
       <article><h3>Na própria fazenda</h3><p>Produtor rural com rebanho próprio e vacinador de brucelose cadastrado. Cada recomendação passa pelo teste de quem paga a conta.</p></article>
     </div>
     <div class="campo">
+      <p class="campo-txt">Do aparelho de precisão ao curral, o trabalho é o mesmo: olhar de perto, medir e decidir com o produtor.</p>
       <figure><img src="img/campo-topografia.jpg" alt="Gustavo medindo com um teodolito em campo" width="900" height="1125" loading="lazy"><figcaption>Medição com teodolito</figcaption></figure>
       <figure><img src="img/campo-manejo.jpg" alt="Manejo de um bezerro no curral, com o rebanho ao fundo" width="900" height="1125" loading="lazy"><figcaption>Manejo do rebanho no curral</figcaption></figure>
-      <p class="campo-txt">Do aparelho de precisão ao curral, o trabalho é o mesmo: olhar de perto, medir e decidir com o produtor.</p>
+      <figure><video class="vid" src="img/plantio.mp4" poster="img/plantio-poster.jpg" muted loop playsinline preload="none" aria-label="Plantadeira trabalhando em área de lavoura" width="540" height="960"></video><figcaption>Plantio com plantadeira</figcaption></figure>
+      <figure><img src="img/gustavo-soja.jpg" alt="Gustavo apontando para a lavoura de soja, com o morro ao fundo" width="520" height="420" loading="lazy" style="object-position:70% 50%"><figcaption>Na lavoura de soja</figcaption></figure>
     </div>
   </div>
 </section>

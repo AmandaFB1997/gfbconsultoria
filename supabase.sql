@@ -28,3 +28,9 @@ create index if not exists mensagens_lead_dia on mensagens (lead_id, dia);
 -- Sem políticas públicas: só as funções do servidor (chave service role) leem e gravam.
 alter table leads enable row level security;
 alter table mensagens enable row level security;
+
+-- Permissões necessárias em projetos Supabase novos (a API usa a service_role)
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.leads to service_role;
+grant select, insert, update, delete on public.mensagens to service_role;
+grant usage, select on all sequences in schema public to service_role;

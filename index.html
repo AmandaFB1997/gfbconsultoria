@@ -3,285 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GFB Consultoria Rural</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<title>GFB Consultoria Rural | Pecuária e lavoura em Dianópolis, TO</title>
+<meta name="description" content="Consultoria técnica para produtores rurais do Sudeste do Tocantins: pecuária, solo e lavoura, com acompanhamento de perto, sistema próprio de gestão e uma IA para tirar dúvidas do campo.">
+<meta name="theme-color" content="#1B3A22">
+<meta property="og:title" content="GFB Consultoria Rural">
+<meta property="og:description" content="Do pasto à área agrícola, com acompanhamento de perto. Dianópolis, TO.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gfbconsultoria.online/img/hero.jpg">
+<link rel="icon" type="image/svg+xml" href="img/simbolo.svg">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: cabeçalho claro, hero escuro com foto sangrando à direita, seções alternando palha e verde-mata; divisor em forma de fio de cerca com nó ocre. */
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+
 :root{
-  --pasto:#2B5A32; --mata:#1B3A22; --folha:#7BAA3B; --capim:#A6D05A; --ocre:#D39A2E;
-  --terra:#3A2A1D; --palha:#F4EEDC; --papel:#FBF8EE; --linha:#D9D0B2;
+  --mata:#1B3A22; --pasto:#2B5A32; --folha:#7BAA3B; --capim:#A6D05A; --ocre:#D39A2E;
+  --terra:#3A2A1D; --palha:#F4EEDC; --papel:#FBF8EE; --linha:#D9D0B2; --poeira:#B9AE8C;
   --display:'Barlow Condensed','Arial Narrow',sans-serif; --corpo:'Barlow',system-ui,sans-serif;
+  --raio:10px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--palha);color:var(--terra);font-family:var(--corpo);font-size:17px;line-height:1.5}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--palha);color:var(--terra);font-family:var(--corpo);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,5vw,56px);color:var(--pasto)}
-h3{font-size:28px;color:var(--pasto)}
 p{margin:0}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--pasto)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--corpo);transition:transform .15s,background .15s}
+ul,dl,dd{margin:0;padding:0}
+li{list-style:none}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{line-height:.9;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.6vw,72px);line-height:.95;color:var(--pasto);letter-spacing:-.005em}
+h3{font-size:clamp(28px,3vw,36px);line-height:1;color:var(--pasto)}
+.sr{position:absolute;left:-9999px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 17px/1 var(--corpo);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
-.btn-wa{background:var(--capim);color:var(--mata)}
-.btn-wa:hover{background:#b8dd72}
-.btn-line{border-color:rgba(244,238,220,.55);color:var(--palha)}
-.btn-dark{background:var(--pasto);color:var(--palha)}
-.btn-dark:hover{background:var(--mata)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.btn-capim{background:var(--capim);color:var(--mata)}
+.btn-capim:hover{background:#b9dd77}
+.btn-borda{border-color:rgba(244,238,220,.5);color:var(--palha)}
+.btn-borda:hover{border-color:var(--palha)}
+.btn-pasto{background:var(--pasto);color:var(--palha)}
+.btn-pasto:hover{background:var(--mata)}
+
+/* fio de cerca: divisor */
+.fio{height:12px;background:
+  linear-gradient(var(--linha),var(--linha)) 0 1px/100% 2px no-repeat,
+  linear-gradient(var(--linha),var(--linha)) 0 9px/100% 2px no-repeat}
+.fio-escuro{background:
+  linear-gradient(rgba(244,238,220,.22),rgba(244,238,220,.22)) 0 1px/100% 2px no-repeat,
+  linear-gradient(rgba(244,238,220,.22),rgba(244,238,220,.22)) 0 9px/100% 2px no-repeat}
 
 /* cabeçalho */
-header{position:sticky;top:0;z-index:20;background:var(--palha);border-bottom:1px solid var(--linha)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.nav img{height:42px;width:auto}
-.nav nav{display:flex;gap:28px;font-weight:500;font-size:15px}
-.nav nav a{text-decoration:none;color:var(--pasto)}
-.nav nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--ocre);text-decoration-thickness:2px}
-.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+header{position:sticky;top:0;z-index:30;background:rgba(244,238,220,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.nav img{height:44px;width:auto}
+.nav nav{display:flex;gap:30px;font-weight:500;font-size:16px}
+.nav nav a{text-decoration:none;color:var(--pasto);padding:6px 0;border-bottom:2px solid transparent}
+.nav nav a:hover{border-bottom-color:var(--ocre)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
 
-/* hero */
+/* abertura */
 .hero{background:var(--mata);color:var(--palha);position:relative;overflow:hidden}
-.hero-grid{display:block;min-height:560px;position:relative}
-.hero-txt{padding:72px 0 64px;display:flex;flex-direction:column;gap:26px;align-items:flex-start;position:relative;z-index:2;max-width:620px}
-.hero h1{font-size:clamp(46px,7vw,88px);letter-spacing:-.005em}
-.hero h1 em{font-style:normal;color:var(--capim)}
-.hero p.lead{font-size:19px;max-width:30em;color:#E4ECD0}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.place{font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--capim);text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.place::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--ocre)}
-.hero-img{position:absolute;top:0;right:0;bottom:0;width:48%;z-index:1}
-.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 35%}
-.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--mata) 0%,rgba(27,58,34,.6) 20%,rgba(27,58,34,0) 55%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:min(640px,calc(100svh - 72px))}
+.hero-txt{padding:clamp(40px,5vw,72px) 0 clamp(112px,11vw,132px);display:flex;flex-direction:column;justify-content:center;gap:28px;align-items:flex-start;position:relative;z-index:2}
+.hero h1{font-size:clamp(54px,7.2vw,108px);max-width:9em}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:31em;color:#DCE6C9}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero-foto{position:relative;min-height:340px}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:8% 40%}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--mata) 0%,rgba(27,58,34,.25) 9%,rgba(27,58,34,0) 24%),linear-gradient(0deg,rgba(27,58,34,.75) 0%,rgba(27,58,34,0) 34%)}
+.local{font-size:16px;font-weight:500;color:var(--capim);letter-spacing:.01em}
 
-/* credenciais */
+/* a cerca se estica na abertura */
+.cerca{position:absolute;left:0;right:0;bottom:40px;height:72px;z-index:3;pointer-events:none}
+.cerca .f{position:absolute;left:0;right:0;height:3px;border-radius:2px;transform-origin:left center;transform:scaleX(0);animation:estica 1.5s cubic-bezier(.2,.7,.2,1) .25s forwards}
+.cerca .f1{top:18px;background:var(--folha)}
+.cerca .f2{top:44px;background:var(--capim);animation-delay:.45s}
+.cerca .m{position:absolute;bottom:-40px;width:12px;height:128px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#5A4128,#7A5B39 55%,#4A351F)}
+.cerca .i{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--ocre);border:2px solid var(--mata);opacity:0;animation:aparece .4s ease 1.7s forwards}
+.cerca .i1{top:12px}.cerca .i2{top:38px}
+@keyframes estica{to{transform:scaleX(1)}}
+@keyframes aparece{to{opacity:1}}
+
+/* faixa de credenciais */
 .creds{background:var(--pasto);color:var(--palha)}
-.creds ul{list-style:none;margin:0;padding:18px 0;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-.creds li{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px}
-.creds svg{flex-shrink:0}
+.creds ul{display:grid;grid-template-columns:repeat(5,1fr)}
+.creds li{padding:22px 20px;font-size:16px;line-height:1.3;border-left:1px solid rgba(244,238,220,.18)}
+.creds li:first-child{border-left:0;padding-left:0}
+.creds b{display:block;font:600 24px/1 var(--display);color:var(--capim);margin-bottom:4px}
 
-section{padding:88px 0}
-.wire{display:flex;align-items:center;gap:0;margin:0 0 22px}
-.wire i{display:block;height:3px;width:56px;background:var(--pasto);border-radius:2px}
-.wire b{display:block;width:12px;height:12px;border-radius:50%;background:var(--ocre)}
-.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:40px;max-width:40em}
-.sec-head p{font-size:18px;margin-top:10px}
+/* seções */
+section{padding:clamp(64px,9vw,120px) 0}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.intro p{font-size:20px;max-width:28em}
 
-/* serviços */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.card{background:var(--papel);border:1px solid var(--linha);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:16/8;object-fit:cover}
-.card-b{padding:26px 28px 30px;display:flex;flex-direction:column;gap:16px}
-.card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.card li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-.card li svg{flex-shrink:0;margin-top:3px}
-.chip{align-self:flex-start;background:var(--pasto);color:var(--palha);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+/* frentes de trabalho */
+.frente{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--linha)}
+.frente.inv{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.frente.inv .fotos{order:2}
+.fotos{position:relative;padding-bottom:70px}
+.fotos .g{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:var(--raio)}
+.fotos .p{position:absolute;right:-14px;bottom:0;width:44%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--raio);border:6px solid var(--palha);box-shadow:0 14px 30px -14px rgba(58,42,29,.45)}
+.frente.inv .fotos .p{right:auto;left:-14px}
+.frente .corpo>p{margin:14px 0 26px;font-size:19px;max-width:30em}
+.itens{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.itens li{padding:12px 0;border-top:1px solid var(--linha);font-size:17px;line-height:1.35}
+.carimbo{display:inline-block;margin-top:28px;padding:10px 18px;border:2px solid var(--ocre);border-radius:6px;color:#8C5F10;font:600 22px/1 var(--display);letter-spacing:.02em;transform:rotate(-2deg);background:rgba(211,154,46,.08)}
 
 /* como funciona */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative;margin-bottom:44px}
-.step{display:flex;flex-direction:column;gap:12px;position:relative;padding-top:6px}
-.node{display:flex;align-items:center;gap:0;margin-bottom:6px}
-.node span{width:50px;height:50px;border-radius:50%;background:var(--pasto);color:var(--palha);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:24px;flex-shrink:0}
-.node i{height:3px;flex:1;background:var(--pasto);opacity:.35}
-.step:last-child .node i{display:none}
-.step h3{font-size:30px}
-.sistema{background:var(--mata);color:var(--palha);border-radius:22px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;padding:40px;align-items:center}
-.sistema h3{color:var(--palha);font-size:clamp(30px,4vw,44px);margin:10px 0 14px}
-.sistema .eyebrow{color:var(--capim)}
-.sistema p{color:#E4ECD0}
+#como{background:var(--papel)}
+.passos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:clamp(40px,6vw,72px);padding-top:96px}
+.passos::before,.passos::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px}
+.passos::before{top:22px;background:var(--folha)}
+.passos::after{top:48px;background:var(--capim)}
+.passo{position:relative}
+.passo .mourao{position:absolute;top:-96px;left:0;width:14px;height:74px;border-radius:7px 7px 0 0;background:linear-gradient(90deg,#5A4128,#7A5B39 55%,#4A351F)}
+.passo .n{position:absolute;top:-94px;left:28px;font:700 24px/1 var(--display);color:#8C5F10}
+.passo h3{margin-bottom:10px}
+.passo p{max-width:21em}
 
-/* sobre */
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-.about img{border-radius:18px;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:60% 50%}
-.about ul{list-style:none;margin:22px 0 28px;padding:0;display:flex;flex-direction:column;gap:12px}
-.about li{display:flex;gap:12px;align-items:flex-start}
-.about li svg{margin-top:3px;flex-shrink:0}
+/* sistema próprio */
+.sistema{margin-top:clamp(56px,8vw,96px);background:var(--mata);color:var(--palha);border-radius:18px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);padding:clamp(28px,4.5vw,64px);align-items:center}
+.sistema h3{color:var(--palha);font-size:clamp(36px,4.4vw,56px);line-height:.95;margin-bottom:16px}
+.sistema p{color:#DCE6C9;font-size:19px;max-width:27em}
+.painel{background:#102A18;border:1px solid rgba(244,238,220,.14);border-radius:14px;padding:18px;font-size:15px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.painel-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--poeira)}
+.painel-topo b{font:600 22px/1 var(--display);color:var(--palha)}
+.painel-topo span{font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:rgba(244,238,220,.06);border-radius:8px;padding:12px}
+.kpi b{display:block;font:700 30px/1 var(--display);color:var(--palha)}
+.kpi span{font-size:13px;color:var(--poeira)}
+.lotes{border-top:1px solid rgba(244,238,220,.14)}
+.lote{display:grid;grid-template-columns:1.1fr .7fr 1.2fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(244,238,220,.1)}
+.lote b{font-weight:600;color:var(--palha)}
+.lote small{display:block;color:var(--poeira);font-size:13px}
+.lote .n{color:#DCE6C9}
+.barra{height:8px;border-radius:4px;background:rgba(244,238,220,.12);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:4px;background:var(--capim)}
+.barra i.a{background:var(--ocre)}
+.exemplo{margin-top:12px;font-size:13px;color:var(--poeira)}
+
+/* quem é o Gustavo */
+.sobre{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sobre img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:var(--raio)}
+.sobre h2{margin-bottom:22px}
+.sobre p{font-size:20px;max-width:28em;margin-bottom:28px}
+.ficha{margin-bottom:34px}
+.ficha div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--linha)}
+.ficha div:last-child{border-bottom:1px solid var(--linha)}
+.ficha dt{font-weight:600;color:var(--pasto)}
 
 /* IA */
-#ia{background:var(--mata);color:var(--palha)}
-.ia-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+#ia{background:var(--mata);color:var(--palha);position:relative}
 #ia h2{color:var(--palha)}
-#ia .eyebrow{color:var(--capim)}
-.ia-list{list-style:none;margin:26px 0 22px;padding:0;display:flex;flex-direction:column;gap:14px}
-.ia-list li{display:flex;gap:12px;align-items:flex-start;color:#E4ECD0}
-.ia-list svg{margin-top:3px;flex-shrink:0}
-.aviso{font-size:14px;color:#BFD2A2;border-left:3px solid var(--ocre);padding-left:14px}
-.panel{background:var(--palha);color:var(--terra);border-radius:20px;padding:28px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
-.panel h3{margin-bottom:6px}
-.panel .sub{font-size:15px;margin-bottom:18px;color:#5A4A38}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f{display:flex;flex-direction:column;gap:6px}
-.f.full{grid-column:1/-1}
-label{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--pasto)}
-input,select,textarea{font:inherit;font-size:16px;color:var(--terra);background:#fff;border:1.5px solid var(--linha);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
-textarea{min-height:74px;resize:vertical}
-.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#5A4A38}
-.ck input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--pasto)}
-.err{color:#9B2C1C;font-size:14px;min-height:20px;font-weight:500}
-.leadbox{background:var(--papel);border:1px dashed var(--folha);border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:16px}
-.leadbox pre{margin:8px 0 12px;font:inherit;white-space:pre-wrap;color:var(--terra)}
-.leadbox .ok{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--pasto)}
-.leadbox small{display:block;color:#6B5A44;margin-top:8px}
-.chat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.count{font-size:13px;color:#5A4A38;font-weight:500}
-.log{height:340px;overflow:auto;background:#fff;border:1.5px solid var(--linha);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{background:var(--palha);align-self:flex-start;border-bottom-left-radius:4px}
-.msg.me{background:var(--pasto);color:var(--palha);align-self:flex-end;border-bottom-right-radius:4px}
-.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.sugg button{font:inherit;font-size:14px;border:1.5px solid var(--folha);background:transparent;color:var(--pasto);border-radius:999px;padding:7px 13px;cursor:pointer}
-.sugg button:hover{background:var(--folha);color:var(--mata)}
-.send{display:flex;gap:10px}
-.send input{flex:1}
-.send .btn{min-height:46px;padding:0 20px}
-.note{font-size:12.5px;color:#6B5A44;margin-top:12px}
+.ia-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:start}
+.ia-grid>div:first-child>p{font-size:20px;color:#DCE6C9;max-width:27em;margin:20px 0 28px}
+.topicos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.topicos button{font:500 16px/1 var(--corpo);color:var(--palha);background:transparent;border:1.5px solid rgba(244,238,220,.35);border-radius:999px;padding:12px 18px;cursor:pointer;transition:background .15s,border-color .15s}
+.topicos button:hover{background:rgba(244,238,220,.1);border-color:var(--capim)}
+.exemplo-chat{border-left:3px solid var(--ocre);padding:2px 0 2px 20px;display:grid;gap:14px;max-width:34em}
+.exemplo-chat .q{font-weight:600;color:var(--capim)}
+.exemplo-chat .r{color:#DCE6C9;font-size:17px}
+.exemplo-chat small{color:var(--poeira);font-size:14px}
+.aviso{margin-top:26px;font-size:15px;color:var(--poeira);max-width:34em}
+
+.painel-ia{background:var(--palha);color:var(--terra);border-radius:18px;padding:clamp(22px,3vw,34px);box-shadow:0 40px 80px -40px rgba(0,0,0,.7);position:relative}
+.painel-ia h3{font-size:34px}
+.painel-ia .sub{margin:6px 0 20px;font-size:16px;color:#5B4A3A}
+form.cad{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full,.full{grid-column:1/-1}
+.f label{font-size:15px;font-weight:600;color:var(--pasto)}
+.f input,.f select,.f textarea{font:400 17px/1.3 var(--corpo);color:var(--terra);background:#fff;border:1.5px solid var(--linha);border-radius:10px;padding:13px 14px;min-height:50px;width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--pasto);outline:3px solid rgba(211,154,46,.45);outline-offset:0}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;color:#5B4A3A}
+.ck input{margin-top:3px;width:18px;height:18px;accent-color:var(--pasto);flex:none}
+.ck a{color:var(--pasto)}
+.err{min-height:20px;font-size:15px;color:#9A2B1B;font-weight:500}
+
+/* chat */
+.chat-topo{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--mata);display:grid;place-items:center;flex:none}
+.avatar img{width:26px;height:26px}
+.chat-topo h3{font-size:26px;line-height:1}
+.chat-topo small{display:block;font-size:14px;color:#5B4A3A}
+.chat-topo .resta{margin-left:auto;text-align:right;font-size:13px;color:#5B4A3A}
+.pontos{display:flex;gap:4px;justify-content:flex-end;margin-top:5px}
+.pontos i{width:9px;height:9px;border-radius:50%;background:var(--ocre)}
+.pontos i.x{background:var(--linha)}
+.log{height:min(46vh,380px);overflow-y:auto;padding:16px 4px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:11px 15px;border-radius:14px;font-size:16.5px;line-height:1.45;overflow-wrap:anywhere}
+.msg p+p,.msg p+ol,.msg ol+p{margin-top:8px}
+.msg ol{margin:8px 0 0;padding-left:22px}
+.msg ol li{list-style:decimal;margin-top:4px}
+.msg.bot{background:#fff;border:1px solid var(--linha);border-top-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--pasto);color:var(--palha);border-top-right-radius:4px;align-self:flex-end}
+.digita{display:inline-flex;gap:5px;padding:4px 0}
+.digita i{width:8px;height:8px;border-radius:50%;background:var(--poeira);animation:pula 1s infinite}
+.digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px}
+.sugg button{font:500 14.5px/1.2 var(--corpo);background:transparent;color:var(--pasto);border:1.5px solid var(--linha);border-radius:999px;padding:9px 13px;cursor:pointer;text-align:left}
+.sugg button:hover{border-color:var(--pasto)}
+.send{display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--linha)}
+.send input{flex:1;min-width:0;font:400 17px/1.2 var(--corpo);background:#fff;border:1.5px solid var(--linha);border-radius:999px;padding:0 18px;min-height:50px}
+.send input:focus{border-color:var(--pasto);outline:3px solid rgba(211,154,46,.45);outline-offset:0}
+.send .btn{min-height:50px;padding:0 22px}
+.rodape-chat{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:#5B4A3A}
+.link{background:none;border:0;padding:0;font:600 14.5px var(--corpo);color:var(--pasto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.levar{display:none;margin-top:12px;width:100%}
+.levar.on{display:inline-flex}
 
 /* contato */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.contact img{border-radius:18px;width:100%;aspect-ratio:7/5;object-fit:cover}
-.canais{list-style:none;margin:24px 0 28px;padding:0;display:flex;flex-direction:column;gap:16px}
-.canais li{display:flex;flex-direction:column}
-.canais span{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--pasto)}
-.canais b{font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.contato{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.contato h2{margin-bottom:26px}
+.zap-grande{display:block;font:700 clamp(40px,6.2vw,76px)/1 var(--display);color:var(--pasto);text-decoration:none;margin-bottom:26px;letter-spacing:-.005em}
+.zap-grande:hover{color:var(--mata);text-decoration:underline;text-decoration-color:var(--ocre);text-decoration-thickness:4px;text-underline-offset:6px}
+.canais{margin-bottom:32px}
+.canais div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--linha)}
+.canais div:last-child{border-bottom:1px solid var(--linha)}
+.canais dt{color:var(--pasto);font-weight:600}
+.canais a{text-decoration:none;border-bottom:1.5px solid var(--ocre)}
+.contato img{width:100%;aspect-ratio:1/1.04;object-fit:cover;border-radius:var(--raio)}
 
-footer{background:var(--mata);color:#CFE0B4;padding:36px 0;font-size:14px}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
+.foot{display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap}
 .foot img{height:44px;width:auto}
+.foot p{max-width:34em}
+.foot a{color:var(--capim)}
 
-@media (max-width:900px){
-  .hero-img{position:relative;width:100%;height:300px}
-  .hero-img::after{background:linear-gradient(0deg,var(--mata) 0%,rgba(27,58,34,0) 55%)}
-  .hero-txt{padding:26px 0 52px;max-width:none}
+.zap-fixo{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--capim);color:var(--mata);display:none;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+
+@media (max-width:980px){
   .nav nav{display:none}
-  .cards,.steps,.sistema,.about,.ia-grid,.contact{grid-template-columns:1fr}
-  .sistema{padding:28px}
-  section{padding:60px 0}
-  .about img{aspect-ratio:4/3}
-  .creds ul{justify-content:flex-start}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-foto{order:-1;min-height:300px;height:42vh}
+  .hero-foto::after{background:linear-gradient(0deg,var(--mata) 0%,rgba(27,58,34,.2) 45%,rgba(27,58,34,0) 70%)}
+  .hero-txt{padding:30px 0 150px}
+  .creds ul{grid-template-columns:1fr 1fr}
+  .creds li{border-left:0;border-top:1px solid rgba(244,238,220,.18);padding:16px 10px 16px 0}
+  .creds li:nth-child(-n+2){border-top:0}
+  .intro,.frente,.frente.inv,.sistema,.sobre,.ia-grid,.contato{grid-template-columns:1fr}
+  .frente.inv .fotos{order:0}
+  .passos{grid-template-columns:1fr;padding-top:0;gap:40px}
+  .passos::before,.passos::after{display:none}
+  .passo{padding-left:44px}
+  .passo .mourao{top:0;height:100%;width:12px;border-radius:6px}
+  .passo .n{top:0;left:0;display:none}
+  .zap-fixo{display:grid}
 }
 @media (max-width:560px){
-  form{grid-template-columns:1fr}
-  .panel{padding:20px}
-  .nav .btn span{display:none}
-  .nav img{height:36px}
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  .nav .btn{padding:0 16px}
+  .itens{grid-template-columns:1fr}
+  form.cad{grid-template-columns:1fr}
+  .fotos .p{right:0;width:40%}
+  .frente.inv .fotos .p{left:0}
+  .lote{grid-template-columns:1fr 1fr}
+  .lote .barra{grid-column:1/-1}
+  .kpi b{font-size:26px}
+  .ficha div,.canais div{grid-template-columns:1fr;gap:2px}
+  .send .btn{padding:0 16px}
+  .creds b{font-size:22px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.topicos button{transition:none}
+  .cerca .f{animation:none;transform:none}
+  .cerca .i{animation:none;opacity:1}
+  .digita i{animation:none}
+}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a href="#topo" aria-label="GFB Consultoria Rural, início"><img src="img/logo-colorida.svg" alt="GFB Consultoria Rural" width="150" height="45"></a>
-    <nav aria-label="Principal">
+    <a href="#topo" aria-label="GFB Consultoria Rural, início"><img src="img/logo-colorida.svg" alt="GFB Consultoria Rural" width="140" height="44"></a>
+    <nav aria-label="Seções">
       <a href="#servicos">Serviços</a>
       <a href="#como">Como funciona</a>
       <a href="#sobre">Quem é o Gustavo</a>
       <a href="#ia">IA do produtor</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-dark" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GFB." id="wa-top">WhatsApp</a>
+    <a class="btn btn-pasto" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GFB." rel="noopener">WhatsApp</a>
   </div>
 </header>
 
 <main id="topo">
+
 <div class="hero">
-  <div class="hero-img"><img src="img/hero.jpg" alt="Gustavo sorrindo no curral, com gado nelore ao pôr do sol" width="985" height="800"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <div class="place">Dianópolis · TO · Região Sudeste</div>
-      <h1>Do pasto à área agrícola, com <em>acompanhamento de perto.</em></h1>
-      <p class="lead">Consultoria técnica para pequenos, médios e grandes produtores rurais. Gestão da fazenda inteira em sistema próprio, e você também tem acesso.</p>
-      <div class="cta">
-        <a class="btn btn-wa" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20agendar%20uma%20visita%20t%C3%A9cnica.">Agendar visita técnica</a>
-        <a class="btn btn-line" href="#ia">Conversar com a IA do produtor</a>
+  <div class="wrap hero-grid" style="max-width:none;padding:0">
+    <div class="hero-txt" style="padding-left:max(24px,calc((100vw - 1200px)/2 + 24px));padding-right:24px">
+      <p class="local">Dianópolis, TO, e Sudeste do Tocantins</p>
+      <h1>Do pasto à área agrícola, com acompanhamento de perto.</h1>
+      <p class="lead">Consultoria técnica para pequenos, médios e grandes produtores. O Gustavo cuida do rebanho, do solo e da lavoura, e registra a fazenda inteira em um sistema próprio, com acesso para você.</p>
+      <div class="acoes">
+        <a class="btn btn-capim" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20agendar%20uma%20visita%20t%C3%A9cnica." rel="noopener">Agendar visita técnica</a>
+        <a class="btn btn-borda" href="#ia">Perguntar para a IA</a>
       </div>
     </div>
+    <div class="hero-foto">
+      <img src="img/hero.jpg" alt="Gustavo sorrindo no curral, com o gado nelore ao fundo" width="985" height="800" fetchpriority="high">
+    </div>
+  </div>
+  <div class="cerca" aria-hidden="true">
+    <span class="f f1"></span><span class="f f2"></span>
+    <span class="m" style="left:4%"></span><span class="m" style="left:34%"></span><span class="m" style="left:66%"></span><span class="m" style="left:95%"></span>
+    <span class="i i1" style="left:calc(4% - 0px)"></span><span class="i i2" style="left:calc(34% - 0px)"></span><span class="i i1" style="left:calc(66% - 0px)"></span><span class="i i2" style="left:calc(95% - 0px)"></span>
   </div>
 </div>
 
 <div class="creds">
   <div class="wrap">
     <ul>
-      <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Técnico Agropecuário (IFTO)</li>
-      <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Agronomia · 6º período</li>
-      <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>2 anos como técnico do Senar</li>
-      <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Passagem pela SLC Agrícola</li>
-      <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vacinador de brucelose cadastrado</li>
+      <li><b>Técnico Agropecuário</b>formado pelo IFTO</li>
+      <li><b>Agronomia</b>graduando, 6º período</li>
+      <li><b>2 anos no Senar</b>como técnico de campo</li>
+      <li><b>SLC Agrícola</b>passagem pela empresa</li>
+      <li><b>Vacinador de brucelose</b>cadastrado</li>
     </ul>
   </div>
 </div>
 
 <section id="servicos">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="wire"><i></i><b></b></div>
-      <div class="eyebrow">O que a GFB faz</div>
+    <div class="intro">
       <h2>Pecuária e lavoura com o mesmo olhar técnico</h2>
-      <p>Do planejamento ao ajuste de rota, o Gustavo acompanha a rotina da propriedade no campo.</p>
+      <p>Do planejamento ao ajuste de rota, o Gustavo acompanha a rotina da propriedade no campo e conversa com você na língua de quem produz.</p>
     </div>
-    <div class="cards">
-      <article class="card">
-        <img src="img/curral.jpg" alt="Gustavo de boné e óculos no curral, com rebanho nelore ao fundo" width="860" height="410">
-        <div class="card-b">
-          <h3>Pecuária de corte e de leite</h3>
-          <ul id="l-pec"></ul>
-          <div class="chip"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Vacinador de brucelose cadastrado</div>
-        </div>
-      </article>
-      <article class="card">
-        <img src="img/solo.jpg" alt="Solo preparado para plantio, com linhas de sulco e palhada" width="860" height="415">
-        <div class="card-b">
-          <h3>Solo e lavoura, do estande à colheita</h3>
-          <ul id="l-lav"></ul>
-        </div>
-      </article>
-    </div>
+
+    <article class="frente">
+      <div class="fotos">
+        <img class="g" src="img/curral.jpg" alt="Rebanho nelore reunido no curral de madeira" width="860" height="410" loading="lazy">
+        <img class="p" src="img/vacina.jpg" alt="Gustavo vacinando o rebanho" width="425" height="415" loading="lazy">
+      </div>
+      <div class="corpo">
+        <h3>Pecuária de corte e de leite</h3>
+        <p>Do manejo do pasto à sanidade do rebanho, com plano e acompanhamento.</p>
+        <ul class="itens">
+          <li>Planejamento e gerenciamento da atividade</li>
+          <li>Manejo sanitário e manejo forrageiro</li>
+          <li>Intensificação de pastagem com cerca elétrica</li>
+          <li>Projetos para intensificar áreas rurais e de pastagem</li>
+          <li>Nutrição animal e formulação de rações</li>
+          <li>Compra e venda de bovinos</li>
+          <li>Vacinas em geral e acompanhamento sanitário</li>
+          <li>Diagnóstico de plantas invasoras em pastagem</li>
+        </ul>
+        <span class="carimbo">Vacinador de brucelose cadastrado</span>
+      </div>
+    </article>
+
+    <article class="frente inv">
+      <div class="corpo">
+        <h3>Solo e lavoura, do estande à colheita</h3>
+        <p>Soja, milho e sorgo com leitura de solo, regulagem de máquina e presença nas operações.</p>
+        <ul class="itens">
+          <li>Avaliação de estande e plantio de soja, milho e sorgo</li>
+          <li>Regulagem de plantadeira, semeadeira e calcareadora</li>
+          <li>Interpretação de análise de solo e preparo do solo</li>
+          <li>Acompanhamento técnico das aplicações</li>
+          <li>Acompanhamento técnico de colheita</li>
+        </ul>
+      </div>
+      <div class="fotos">
+        <img class="g" src="img/soja-morro.jpg" alt="Lavoura de soja com o morro do Tocantins ao fundo" width="860" height="410" loading="lazy">
+        <img class="p" src="img/solo.jpg" alt="Solo preparado para plantio, com linhas de sulco e palhada" width="860" height="415" loading="lazy">
+      </div>
+    </article>
   </div>
 </section>
 
-<section id="como" style="background:var(--papel)">
+<section id="como">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="wire"><i></i><b></b></div>
-      <div class="eyebrow">Como funciona</div>
-      <h2>Do diagnóstico ao acompanhamento de perto</h2>
+    <h2 style="max-width:12em">Do diagnóstico ao acompanhamento de perto</h2>
+    <div class="passos">
+      <div class="passo"><span class="mourao"></span><span class="n">1</span><h3>Diagnóstico</h3><p>Visita à propriedade e leitura de solo, pastagem, área agrícola e rebanho.</p></div>
+      <div class="passo"><span class="mourao"></span><span class="n">2</span><h3>Planejamento</h3><p>Plano de ação, plano de manejo, controle sanitário, nutrição animal e cronograma operacional.</p></div>
+      <div class="passo"><span class="mourao"></span><span class="n">3</span><h3>Acompanhamento</h3><p>Presença no campo no plantio, nas aplicações, na colheita e nos ajustes de rota.</p></div>
     </div>
-    <div class="steps">
-      <div class="step"><div class="node"><span>01</span><i></i></div><h3>Diagnóstico</h3><p>Visita à propriedade e leitura de solo, pastagem, área agrícola e rebanho.</p></div>
-      <div class="step"><div class="node"><span>02</span><i></i></div><h3>Planejamento</h3><p>Plano de ação, plano de manejo, controle sanitário, nutrição animal e cronograma operacional.</p></div>
-      <div class="step"><div class="node"><span>03</span><i></i></div><h3>Acompanhamento</h3><p>Presença no campo no plantio, nas aplicações, na colheita e nos ajustes de rota.</p></div>
-    </div>
+
     <div class="sistema">
       <div>
-        <div class="eyebrow">Sistema próprio de gestão</div>
         <h3>Sua fazenda inteira, pontuada e estruturada</h3>
-        <p>Toda a propriedade organizada em um sistema próprio da GFB. Você também tem acesso: as informações, indicadores e registros de manejo da sua fazenda ficam com você, sempre à mão.</p>
+        <p>Toda a propriedade organizada em um sistema próprio da GFB. Lotes, pastos, manejos e custos ficam registrados, e você também tem acesso: as informações da sua fazenda ficam com você, sempre à mão.</p>
       </div>
-      <svg viewBox="0 0 300 170" role="img" aria-label="Exemplo ilustrativo de painel de gestão com barras e linha de tendência" style="width:100%;height:auto">
-        <rect width="300" height="170" rx="16" fill="#14301B"/>
-        <g fill="#A6D05A"><rect x="26" y="104" width="30" height="40" rx="6"/><rect x="68" y="82" width="30" height="62" rx="6"/><rect x="110" y="94" width="30" height="50" rx="6"/><rect x="194" y="76" width="30" height="68" rx="6"/><rect x="236" y="44" width="30" height="100" rx="6"/></g>
-        <rect x="152" y="58" width="30" height="86" rx="6" fill="#D39A2E"/>
-        <path d="M30 96 L84 70 L126 82 L168 50 L210 58 L254 28" fill="none" stroke="#F4EEDC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="254" cy="28" r="6" fill="#F4EEDC"/>
-      </svg>
+      <div>
+        <div class="painel" role="img" aria-label="Exemplo ilustrativo do painel do sistema: rebanho, ganho de peso, pastos em dia e lista de lotes">
+          <div class="painel-topo"><b>Fazenda exemplo</b><span>Painel do produtor</span></div>
+          <div class="kpis">
+            <div class="kpi"><b>842</b><span>cabeças</span></div>
+            <div class="kpi"><b>0,62</b><span>kg/dia de ganho</span></div>
+            <div class="kpi"><b>78%</b><span>pastos em dia</span></div>
+          </div>
+          <div class="lotes">
+            <div class="lote"><div><b>Lote 03</b><small>Recria</small></div><div class="n">214 cab.</div><div><div class="barra"><i style="width:82%"></i></div></div></div>
+            <div class="lote"><div><b>Lote 05</b><small>Engorda</small></div><div class="n">168 cab.</div><div><div class="barra"><i style="width:64%"></i></div></div></div>
+            <div class="lote"><div><b>Piquete 7</b><small>Descanso</small></div><div class="n">32 ha</div><div><div class="barra"><i class="a" style="width:38%"></i></div></div></div>
+          </div>
+        </div>
+        <p class="exemplo">Exemplo ilustrativo, com dados fictícios.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="sobre">
-  <div class="wrap about">
-    <img src="img/gustavo-soja.jpg" alt="Gustavo apontando para a lavoura de soja, com o morro ao fundo" width="520" height="420">
+  <div class="wrap sobre">
+    <img src="img/gustavo-soja.jpg" alt="Gustavo apontando para a lavoura de soja, com o morro ao fundo" width="520" height="420" loading="lazy">
     <div>
-      <div class="wire"><i></i><b></b></div>
-      <div class="eyebrow" style="margin-bottom:6px">Quem é o Gustavo</div>
-      <h2>Formação técnica, experiência de campo e vivência de quem também produz</h2>
-      <ul id="l-sobre"></ul>
-      <a class="btn btn-dark" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20conversar%20sobre%20a%20minha%20propriedade.">Conversar com o Gustavo</a>
+      <h2>Formação técnica, campo de verdade e a vivência de quem também produz</h2>
+      <p>O Gustavo conhece a rotina e o custo de cada decisão porque vive isso na própria atividade rural.</p>
+      <dl class="ficha">
+        <div><dt>Formação</dt><dd>Técnico Agropecuário pelo IFTO e graduando em Agronomia, 6º período</dd></div>
+        <div><dt>Experiência</dt><dd>2 anos como técnico do Senar e passagem pela SLC Agrícola</dd></div>
+        <div><dt>Registro</dt><dd>Vacinador de brucelose cadastrado</dd></div>
+        <div><dt>Na prática</dt><dd>Produtor rural, com fazenda e rebanho próprios</dd></div>
+      </dl>
+      <a class="btn btn-pasto" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20conversar%20sobre%20a%20minha%20propriedade." rel="noopener">Conversar com o Gustavo</a>
     </div>
   </div>
 </section>
@@ -289,23 +441,29 @@ footer{background:var(--mata);color:#CFE0B4;padding:36px 0;font-size:14px}
 <section id="ia">
   <div class="wrap ia-grid">
     <div>
-      <div class="wire"><i style="background:var(--capim)"></i><b></b></div>
-      <div class="eyebrow" style="margin-bottom:6px">IA do produtor</div>
-      <h2>Tire dúvidas do campo a qualquer hora</h2>
-      <ul class="ia-list">
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pergunte sobre pasto, sanidade, nutrição, solo, plantio e regulagem de máquinas.</li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Respostas em linguagem simples, pensadas para a realidade do Cerrado.</li>
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A6D05A"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#1B3A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ao se cadastrar, o Gustavo recebe seu contato no WhatsApp e pode te chamar para uma visita.</li>
-      </ul>
-      <p class="aviso">A IA orienta de forma geral. Ela não receita dose de medicamento nem de defensivo e não fecha diagnóstico: isso depende de avaliação técnica na propriedade.</p>
+      <h2>Dúvida do campo não espera segunda-feira</h2>
+      <p>Pergunte sobre pasto, rebanho, solo ou plantio e receba uma orientação em linguagem simples, pensada para o Cerrado do Tocantins. Quando o assunto pedir o técnico, o Gustavo entra na conversa.</p>
+      <div class="topicos" id="topicos">
+        <button type="button" data-q="Meu pasto está falhando no meio. Por onde começo a olhar?">Pasto falhando</button>
+        <button type="button" data-q="Quando e como vacinar o rebanho contra brucelose?">Vacinação</button>
+        <button type="button" data-q="Como ler uma análise de solo antes do plantio?">Análise de solo</button>
+        <button type="button" data-q="O que olhar na regulagem da plantadeira para soja?">Plantadeira de soja</button>
+        <button type="button" data-q="Como montar uma suplementação para o gado na seca?">Gado na seca</button>
+        <button type="button" data-q="Vale a pena intensificar a pastagem com cerca elétrica?">Cerca elétrica</button>
+      </div>
+      <div class="exemplo-chat" aria-label="Exemplo de conversa">
+        <p class="q">O pasto do piquete 4 está falhando no meio. Por onde começo?</p>
+        <p class="r">Comece por três pontos: a altura em que o gado entra e sai, a lotação e o tempo de descanso. Pasto rapado demais rebrota fraco. Depois, uma análise de solo mostra se o problema é fertilidade ou compactação. Se puder, me diga qual é o capim e a época do ano.</p>
+        <small>Exemplo de resposta da IA.</small>
+      </div>
+      <p class="aviso">A IA orienta de forma geral. Ela não indica dose de medicamento nem de defensivo e não fecha diagnóstico: isso depende de avaliação técnica na propriedade e de receituário de profissional habilitado.</p>
     </div>
 
-    <div class="panel" id="panel">
-      <!-- cadastro -->
+    <div class="painel-ia" id="panel">
       <div id="step-cad">
-        <h3>Cadastre-se para acessar a IA</h3>
-        <p class="sub">Leva um minuto. Seu cadastro é enviado ao Gustavo.</p>
-        <form id="form" novalidate>
+        <h3>Entre para conversar com a IA</h3>
+        <p class="sub">Leva um minuto. Seu cadastro é enviado ao Gustavo, que pode te chamar no WhatsApp.</p>
+        <form class="cad" id="form" novalidate>
           <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required></div>
           <div class="f"><label for="zap">WhatsApp com DDD</label><input id="zap" name="zap" inputmode="tel" autocomplete="tel" placeholder="(63) 99999-9999" required></div>
           <div class="f"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" required></div>
@@ -326,79 +484,126 @@ footer{background:var(--mata);color:#CFE0B4;padding:36px 0;font-size:14px}
               <option>Acima de 1.000 ha</option>
             </select></div>
           <div class="f full"><label for="interesse">O que você quer resolver? (opcional)</label><textarea id="interesse" name="interesse" placeholder="Ex.: pasto degradado, plantio de soja, vacinação do rebanho"></textarea></div>
-          <label class="ck full" for="aceite" style="grid-column:1/-1;font-weight:400;letter-spacing:0"><input type="checkbox" id="aceite"><span>Autorizo a GFB Consultoria Rural a guardar meus dados e a falar comigo pelo WhatsApp sobre meu cadastro.</span></label>
-          <div class="err full" id="err" role="alert" style="grid-column:1/-1"></div>
-          <div class="full" style="grid-column:1/-1"><button type="submit" class="btn btn-dark" style="width:100%">Entrar na IA do produtor</button></div>
+          <label class="ck full" for="aceite"><input type="checkbox" id="aceite"><span>Autorizo a GFB Consultoria Rural a guardar meus dados e a falar comigo pelo WhatsApp. Veja a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+          <div class="err full" id="err" role="alert"></div>
+          <div class="full"><button type="submit" class="btn btn-pasto" style="width:100%">Entrar na IA do produtor</button></div>
         </form>
       </div>
 
-      <!-- chat -->
       <div id="step-chat" hidden>
-        <div class="leadbox" id="leadbox">
-          <div class="ok"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2B5A32"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#F4EEDC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="leadok">Cadastro registrado:</span></div>
-          <pre id="leadtxt"></pre>
-          <a class="btn btn-wa" id="wa-lead" href="https://wa.me/5563992549769" style="min-height:40px;font-size:14px;padding:0 16px">Falar agora com o Gustavo</a>
-          <small>O Gustavo recebe este resumo para entrar em contato com você.</small>
+        <div class="chat-topo">
+          <span class="avatar"><img src="img/simbolo.svg" alt="" width="26" height="26"></span>
+          <div><h3>IA do produtor</h3><small id="quem">GFB Consultoria Rural</small></div>
+          <div class="resta"><span id="count">Perguntas de hoje</span><div class="pontos" id="pontos" aria-hidden="true"></div></div>
         </div>
-        <div class="chat-top"><h3 style="font-size:24px">IA do produtor</h3><span class="count" id="count"></span></div>
         <div class="log" id="log" role="log" aria-live="polite"></div>
         <div class="sugg" id="sugg"></div>
         <form class="send" id="sendform" novalidate>
-          <label for="q" class="sr" style="position:absolute;left:-9999px">Sua pergunta</label>
+          <label for="q" class="sr">Sua pergunta</label>
           <input id="q" autocomplete="off" placeholder="Escreva sua dúvida do campo">
-          <button class="btn btn-dark" type="submit" id="sendbtn">Enviar</button>
+          <button class="btn btn-pasto" type="submit" id="sendbtn">Enviar</button>
         </form>
-        <p class="note">Orientação geral, sem receituário. Para dose, produto ou diagnóstico, fale com o Gustavo.</p>
+        <a class="btn btn-capim levar" id="levar" href="https://wa.me/5563992549769" rel="noopener">Levar esta conversa para o Gustavo</a>
+        <div class="rodape-chat"><span>Orientação geral, sem receituário.</span><button type="button" class="link" id="sair">Não sou eu, sair</button></div>
       </div>
     </div>
   </div>
 </section>
 
 <section id="contato">
-  <div class="wrap contact">
-    <img src="img/campo-familia.jpg" alt="Gustavo sorrindo ao lado de produtores, com o rebanho ao fundo" width="820" height="470">
+  <div class="wrap contato">
     <div>
-      <div class="wire"><i></i><b></b></div>
-      <div class="eyebrow" style="margin-bottom:6px">Contato</div>
       <h2>Vamos conversar sobre a sua propriedade?</h2>
-      <ul class="canais">
-        <li><span>WHATSAPP</span><b>+55 63 99254-9769</b></li>
-        <li><span>E-MAIL</span><b>gustavofbarbosa14@gmail.com</b></li>
-        <li><span>INSTAGRAM</span><b>@gustavo.fb_agro</b></li>
-        <li><span>ATENDIMENTO</span><b>Dianópolis - TO · Região Sudeste</b></li>
-      </ul>
-      <a class="btn btn-dark" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20agendar%20uma%20visita%20t%C3%A9cnica.">Agendar visita técnica</a>
+      <a class="zap-grande" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20agendar%20uma%20visita%20t%C3%A9cnica." rel="noopener">(63) 99254-9769</a>
+      <dl class="canais">
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5563992549769" rel="noopener">+55 63 99254-9769</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:gustavofbarbosa14@gmail.com">gustavofbarbosa14@gmail.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/gustavo.fb_agro" rel="noopener">@gustavo.fb_agro</a></dd></div>
+        <div><dt>Atendimento</dt><dd>Dianópolis, TO, e região Sudeste</dd></div>
+      </dl>
+      <a class="btn btn-pasto" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20agendar%20uma%20visita%20t%C3%A9cnica." rel="noopener">Agendar visita técnica</a>
     </div>
+    <img src="img/campo-familia.jpg" alt="Gustavo sorrindo ao lado de produtores, com o rebanho ao fundo" width="820" height="470" loading="lazy">
   </div>
 </section>
 </main>
 
+<div class="fio" aria-hidden="true"></div>
 <footer>
   <div class="wrap foot">
-    <img src="img/logo-reversa.svg" alt="GFB Consultoria Rural" width="150" height="45">
-    <div>Gustavo Ferreira Barbosa · Técnico Agropecuário · Graduando em Agronomia<br>Seus dados de cadastro são usados só para o atendimento da GFB.</div>
+    <img src="img/logo-reversa.svg" alt="GFB Consultoria Rural" width="146" height="44">
+    <p>Gustavo Ferreira Barbosa, Técnico Agropecuário, graduando em Agronomia. Seus dados de cadastro são usados só para o atendimento da GFB. <a href="privacidade.html">Política de privacidade</a></p>
   </div>
 </footer>
 
+<a class="zap-fixo" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GFB." rel="noopener" aria-label="Chamar o Gustavo no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.16l-.3-.18-3.1.89.9-3.02-.2-.31a8.2 8.2 0 1 1 6.9 3.78Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.73 2.65 4.2 3.72.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29Z"/></svg>
+</a>
+
 <script>
 (function(){
-  var CHECK='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2B5A32"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#F4EEDC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function fill(id,items){var ul=document.getElementById(id);items.forEach(function(t){var li=document.createElement('li');li.innerHTML=CHECK;var s=document.createElement('span');s.textContent=t;li.appendChild(s);ul.appendChild(li);});}
-  fill('l-pec',['Planejamento e gerenciamento da atividade','Manejo sanitário e manejo forrageiro','Intensificação de pastagem com cerca elétrica','Projetos para intensificar áreas rurais e de pastagem','Nutrição animal e formulação de rações','Compra e venda de bovinos','Vacinas em geral e acompanhamento sanitário']);
-  fill('l-lav',['Avaliação de estande e plantio de soja, milho e sorgo','Regulagem de plantadeira, semeadeira e calcareadora','Acompanhamento técnico de colheita','Interpretação de análise de solo e preparo do solo','Diagnóstico de plantas invasoras em pastagem','Acompanhamento técnico das aplicações']);
-  fill('l-sobre',['Técnico Agropecuário formado pelo IFTO e graduando em Agronomia (6º período)','2 anos de atuação como técnico do Senar e passagem pela SLC Agrícola','Produtor rural: conhece a rotina e o custo de cada decisão','Vacinador de brucelose cadastrado']);
-
-  var MAX=8, perfil=null, lead=null, hist=[], restantes=MAX, busy=false;
+  var ZAP='5563992549769', MAX=8, LS='gfb_lead_v1';
   var $=function(id){return document.getElementById(id)};
+  var lead=null, perfil=null, hist=[], restantes=MAX, busy=false, pendente=null, ultima=null;
 
-  function addMsg(txt,who){var d=document.createElement('div');d.className='msg '+who;d.textContent=txt;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;return d;}
-  function updCount(){$('count').textContent='Perguntas restantes hoje: '+restantes;}
   function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}})});}
+  function guarda(){try{localStorage.setItem(LS,JSON.stringify({lead:{id:lead.id,token:lead.token},perfil:perfil}));}catch(e){}}
+  function esquece(){try{localStorage.removeItem(LS);}catch(e){}}
+
+  /* mensagens: texto puro, com **negrito** e listas numeradas, sem innerHTML */
+  function inline(el,txt){txt.split(/(\*\*[^*]+\*\*)/).forEach(function(p){if(!p)return;if(p.slice(0,2)==='**'&&p.slice(-2)==='**'){var s=document.createElement('strong');s.textContent=p.slice(2,-2);el.appendChild(s);}else{el.appendChild(document.createTextNode(p.replace(/\*\*/g,'')));}});}
+  function render(el,txt){
+    el.textContent=''; var ol=null;
+    String(txt).split(/\n+/).forEach(function(l){
+      l=l.trim(); if(!l) return;
+      var m=l.match(/^(\d+)[.)]\s+(.*)$/);
+      if(m){ if(!ol){ol=document.createElement('ol');el.appendChild(ol);} var li=document.createElement('li');inline(li,m[2]);ol.appendChild(li); }
+      else{ ol=null; var p=document.createElement('p');inline(p,l.replace(/^#+\s*/,'').replace(/^[-•]\s+/,'')); el.appendChild(p); }
+    });
+  }
+  function addMsg(txt,who){var d=document.createElement('div');d.className='msg '+who;if(who==='bot')render(d,txt);else d.textContent=txt;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;return d;}
+  function pontos(){var c=$('pontos');c.textContent='';for(var i=0;i<MAX;i++){var s=document.createElement('i');if(i>=restantes)s.className='x';c.appendChild(s);}$('count').textContent=restantes+' de '+MAX+' perguntas hoje';}
+  function atualizaLevar(){
+    var t='Olá, Gustavo! Vim pelo site da GFB e conversei com a IA.';
+    if(perfil) t='Olá, Gustavo! Sou '+perfil.nome+', de '+perfil.cidade+' ('+perfil.atividade+'). Conversei com a IA do site da GFB';
+    if(ultima){t+=' e minha dúvida foi: '+ultima.slice(0,220);} else {t+='.';}
+    $('levar').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
+    if(ultima) $('levar').classList.add('on');
+  }
+
+  function abreChat(boasVindas){
+    $('step-cad').hidden=true; $('step-chat').hidden=false;
+    var nome1=perfil.nome.split(/\s+/)[0];
+    $('quem').textContent='Conversando com '+nome1;
+    $('log').textContent='';
+    addMsg((boasVindas?'Olá, '+nome1+'! ':'Que bom te ver de novo, '+nome1+'. ')+'Sou a IA do produtor da GFB. Pode me perguntar sobre pasto, rebanho, solo ou plantio. Qual é a sua dúvida?','bot');
+    var s=$('sugg'); s.textContent='';
+    ['Como recuperar pasto degradado?','Como ler uma análise de solo?','Como regular a plantadeira para soja?','Quando vacinar o rebanho?'].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){envia(q);};s.appendChild(b);});
+    pontos(); atualizaLevar();
+    if(pendente){var p=pendente;pendente=null;envia(p);}
+  }
+
+  function envia(q){
+    q=(q||'').trim(); if(!q||busy||!lead) return;
+    if(restantes<=0){addMsg('Você usou as perguntas de hoje. Para continuar, fale direto com o Gustavo pelo WhatsApp.','bot');return;}
+    busy=true; $('sendbtn').disabled=true; $('q').value=''; $('sugg').textContent='';
+    addMsg(q,'me'); hist.push({role:'user',content:q}); ultima=q;
+    var out=document.createElement('div'); out.className='msg bot'; out.innerHTML='<span class="digita" aria-label="Escrevendo"><i></i><i></i><i></i></span>'; $('log').appendChild(out); $('log').scrollTop=$('log').scrollHeight;
+    post('/api/chat',{lead_id:lead.id,token:lead.token,mensagens:hist}).then(function(r){
+      if(r.ok){render(out,r.j.resposta);hist.push({role:'assistant',content:r.j.resposta});restantes=r.j.restantes;}
+      else{
+        hist.pop();
+        if(r.status===401){esquece();lead=null;perfil=null;hist=[];out.textContent='Seu cadastro expirou. Entre de novo para continuar.';$('step-chat').hidden=true;$('step-cad').hidden=false;}
+        else if(r.status===429){restantes=0;out.textContent='Você usou as perguntas de hoje. Para continuar, fale direto com o Gustavo pelo WhatsApp.';}
+        else{out.textContent='Não consegui responder agora. Tente de novo ou fale com o Gustavo pelo WhatsApp.';}
+      }
+      pontos(); atualizaLevar();
+    }).catch(function(){hist.pop();out.textContent='Sem conexão. Tente de novo em instantes.';}).finally(function(){busy=false;$('sendbtn').disabled=false;$('log').scrollTop=$('log').scrollHeight;});
+  }
 
   $('form').addEventListener('submit',function(e){
     e.preventDefault();
-    var nome=$('nome').value.trim(), zap=$('zap').value.replace(/\D/g,''), cid=$('cidade').value.trim(), at=$('ativ').value;
-    var err='';
+    var nome=$('nome').value.trim(), zap=$('zap').value.replace(/\D/g,''), cid=$('cidade').value.trim(), at=$('ativ').value, err='';
     if(nome.length<2) err='Informe seu nome.';
     else if(zap.length<10||zap.length>13) err='Informe o WhatsApp com DDD, por exemplo (63) 99999-9999.';
     else if(cid.length<2) err='Informe sua cidade.';
@@ -409,31 +614,29 @@ footer{background:var(--mata);color:#CFE0B4;padding:36px 0;font-size:14px}
     var btn=$('form').querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Enviando...';
     post('/api/lead',perfil).then(function(r){
       if(!r.ok){$('err').textContent='Não consegui enviar seu cadastro agora. Tente de novo ou chame o Gustavo no WhatsApp.';return;}
-      lead=r.j;
-      $('leadtxt').textContent=lead.resumo;
-      $('leadok').textContent=lead.notificado?'Cadastro enviado ao Gustavo:':'Cadastro registrado:';
-      $('wa-lead').href='https://wa.me/5563992549769?text='+encodeURIComponent('Olá, Gustavo! Me cadastrei no site da GFB. Sou '+perfil.nome+', de '+perfil.cidade+' ('+perfil.atividade+').');
-      $('step-cad').hidden=true; $('step-chat').hidden=false;
-      addMsg('Olá, '+perfil.nome.split(/\s+/)[0]+'! Sou a IA do produtor da GFB. Pode me perguntar sobre pasto, rebanho, solo ou plantio. Qual é a sua dúvida?','bot');
-      var s=$('sugg');
-      ['Como recuperar pasto degradado?','Como ler uma análise de solo?','Como regular a plantadeira para soja?','Quando vacinar o rebanho?'].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){$('q').value=q;$('sendform').requestSubmit();};s.appendChild(b);});
-      updCount();
+      lead=r.j; guarda(); restantes=MAX; abreChat(true);
     }).catch(function(){$('err').textContent='Sem conexão. Tente de novo em instantes.';}).finally(function(){btn.disabled=false;btn.textContent='Entrar na IA do produtor';});
   });
 
-  $('sendform').addEventListener('submit',function(e){
-    e.preventDefault();
-    var q=$('q').value.trim(); if(!q||busy||!lead) return;
-    if(restantes<=0){addMsg('Você usou as perguntas de hoje. Para continuar, fale direto com o Gustavo pelo WhatsApp.','bot');return;}
-    busy=true; $('sendbtn').disabled=true; $('q').value='';
-    addMsg(q,'me'); hist.push({role:'user',content:q});
-    var out=addMsg('Pensando...','bot');
-    post('/api/chat',{lead_id:lead.id,token:lead.token,mensagens:hist}).then(function(r){
-      if(r.ok){out.textContent=r.j.resposta;hist.push({role:'assistant',content:r.j.resposta});restantes=r.j.restantes;}
-      else{hist.pop(); if(r.status===429){restantes=0;out.textContent='Você usou as perguntas de hoje. Para continuar, fale direto com o Gustavo pelo WhatsApp.';}else{out.textContent='Não consegui responder agora. Tente de novo ou fale com o Gustavo pelo WhatsApp.';}}
-      updCount();
-    }).catch(function(){hist.pop();out.textContent='Sem conexão. Tente de novo em instantes.';}).finally(function(){busy=false;$('sendbtn').disabled=false;$('log').scrollTop=$('log').scrollHeight;});
+  $('sendform').addEventListener('submit',function(e){e.preventDefault();envia($('q').value);});
+
+  $('sair').addEventListener('click',function(){esquece();lead=null;perfil=null;hist=[];ultima=null;$('levar').classList.remove('on');$('step-chat').hidden=true;$('step-cad').hidden=false;});
+
+  /* tópicos da esquerda: se já está dentro, pergunta; se não, leva ao cadastro e pergunta depois */
+  document.querySelectorAll('#topicos button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-q');
+      $('panel').scrollIntoView({behavior:'smooth',block:'center'});
+      if(lead){envia(q);}
+      else{pendente=q;$('nome').focus({preventScroll:true});$('err').textContent='Faça o cadastro para a IA responder: '+q;}
+    });
   });
+
+  /* quem já se cadastrou neste aparelho volta direto para o chat */
+  try{
+    var salvo=JSON.parse(localStorage.getItem(LS)||'null');
+    if(salvo&&salvo.lead&&salvo.lead.id&&salvo.lead.token&&salvo.perfil){lead=salvo.lead;perfil=salvo.perfil;abreChat(false);}
+  }catch(e){}
 })();
 </script>
 </body>

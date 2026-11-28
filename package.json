@@ -1,0 +1,7 @@
+{
+  "name": "gfbconsultoria",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da GFB Consultoria Rural com cadastro e IA do produtor",
+  "engines": { "node": ">=18" }
+}

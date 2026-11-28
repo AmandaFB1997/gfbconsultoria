@@ -53,14 +53,6 @@ h3{font-size:clamp(28px,3vw,36px);line-height:1;color:var(--pasto)}
 .btn-pasto{background:var(--pasto);color:var(--palha)}
 .btn-pasto:hover{background:var(--mata)}
 
-/* fio de cerca: divisor */
-.fio{height:12px;background:
-  linear-gradient(var(--linha),var(--linha)) 0 1px/100% 2px no-repeat,
-  linear-gradient(var(--linha),var(--linha)) 0 9px/100% 2px no-repeat}
-.fio-escuro{background:
-  linear-gradient(rgba(244,238,220,.22),rgba(244,238,220,.22)) 0 1px/100% 2px no-repeat,
-  linear-gradient(rgba(244,238,220,.22),rgba(244,238,220,.22)) 0 9px/100% 2px no-repeat}
-
 /* cabeçalho */
 header{position:sticky;top:0;z-index:30;background:rgba(244,238,220,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
@@ -73,26 +65,26 @@ header{position:sticky;top:0;z-index:30;background:rgba(244,238,220,.96);backdro
 /* abertura */
 .hero{background:var(--mata);color:var(--palha);position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:min(640px,calc(100svh - 72px))}
-.hero-txt{padding:clamp(40px,5vw,72px) 0 clamp(112px,11vw,132px);display:flex;flex-direction:column;justify-content:center;gap:28px;align-items:flex-start;position:relative;z-index:2}
+.hero-txt{padding:clamp(48px,6vw,88px) 0;display:flex;flex-direction:column;justify-content:center;gap:28px;align-items:flex-start;position:relative;z-index:2}
 .hero h1{font-size:clamp(54px,7.2vw,108px);max-width:9em}
 .hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:31em;color:#DCE6C9}
 .hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .hero-foto{position:relative;min-height:340px}
-.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:8% 40%}
+.hero-foto{overflow:hidden}
+.hero-foto img{animation:kb 18s ease-out both;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:8% 40%}
 .hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--mata) 0%,rgba(27,58,34,.25) 9%,rgba(27,58,34,0) 24%),linear-gradient(0deg,rgba(27,58,34,.75) 0%,rgba(27,58,34,0) 34%)}
+.selo{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(244,238,220,.95);color:var(--mata);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.25;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.selo b{display:block;font:700 30px/1 var(--display);color:var(--pasto)}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 .local{font-size:16px;font-weight:500;color:var(--capim);letter-spacing:.01em}
 
-/* a cerca se estica na abertura */
-.cerca{position:absolute;left:0;right:0;bottom:40px;height:72px;z-index:3;pointer-events:none}
-.cerca .f{position:absolute;left:0;right:0;height:3px;border-radius:2px;transform-origin:left center;transform:scaleX(0);animation:estica 1.5s cubic-bezier(.2,.7,.2,1) .25s forwards}
-.cerca .f1{top:18px;background:var(--folha)}
-.cerca .f2{top:44px;background:var(--capim);animation-delay:.45s}
-.cerca .m{position:absolute;bottom:-40px;width:12px;height:128px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#5A4128,#7A5B39 55%,#4A351F)}
-.cerca .i{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--ocre);border:2px solid var(--mata);opacity:0;animation:aparece .4s ease 1.7s forwards}
-.cerca .i1{top:12px}.cerca .i2{top:38px}
-@keyframes estica{to{transform:scaleX(1)}}
-@keyframes aparece{to{opacity:1}}
 
+/* faixa rolante */
+.faixa{background:var(--palha);border-bottom:1px solid var(--linha);overflow:hidden;white-space:nowrap}
+.faixa div{display:inline-flex;animation:roda 38s linear infinite;padding:16px 0}
+.faixa span{font:600 28px/1 var(--display);color:var(--pasto);padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.faixa span::after{content:"";width:9px;height:9px;background:var(--ocre);transform:rotate(45deg)}
+@keyframes roda{to{transform:translateX(-50%)}}
 /* faixa de credenciais */
 .creds{background:var(--pasto);color:var(--palha)}
 .creds ul{display:grid;grid-template-columns:repeat(5,1fr)}
@@ -120,13 +112,9 @@ section{padding:clamp(64px,9vw,120px) 0}
 
 /* como funciona */
 #como{background:var(--papel)}
-.passos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:clamp(40px,6vw,72px);padding-top:96px}
-.passos::before,.passos::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px}
-.passos::before{top:22px;background:var(--folha)}
-.passos::after{top:48px;background:var(--capim)}
-.passo{position:relative}
-.passo .mourao{position:absolute;top:-96px;left:0;width:14px;height:74px;border-radius:7px 7px 0 0;background:linear-gradient(90deg,#5A4128,#7A5B39 55%,#4A351F)}
-.passo .n{position:absolute;top:-94px;left:28px;font:700 24px/1 var(--display);color:#8C5F10}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:clamp(40px,6vw,72px)}
+.passo{border-top:3px solid var(--pasto);padding-top:14px}
+.passo .n{display:block;font:700 clamp(84px,9vw,128px)/.85 var(--display);color:transparent;-webkit-text-stroke:2px var(--ocre);margin-bottom:14px}
 .passo h3{margin-bottom:10px}
 .passo p{max-width:21em}
 
@@ -153,14 +141,24 @@ section{padding:clamp(64px,9vw,120px) 0}
 .exemplo{margin-top:12px;font-size:13px;color:var(--poeira)}
 
 /* quem é o Gustavo */
-.sobre{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
-.sobre img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:var(--raio)}
+.sobre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sobre-foto{position:relative}
+.sobre-foto img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:var(--raio)}
+.selo2{position:absolute;right:-18px;top:28px;background:var(--ocre);color:var(--terra);border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.2;box-shadow:0 18px 30px -16px rgba(58,42,29,.6);transform:rotate(-3deg)}
+.selo2 b{display:block;font:700 54px/.9 var(--display)}
 .sobre h2{margin-bottom:22px}
-.sobre p{font-size:20px;max-width:28em;margin-bottom:28px}
-.ficha{margin-bottom:34px}
-.ficha div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--linha)}
-.ficha div:last-child{border-bottom:1px solid var(--linha)}
-.ficha dt{font-weight:600;color:var(--pasto)}
+.sobre p{font-size:19px;max-width:30em;margin-bottom:22px}
+.sobre p.grande{font-size:clamp(21px,2.1vw,25px);line-height:1.4;color:var(--pasto);font-weight:500}
+.numeros{margin-top:clamp(48px,7vw,88px);background:var(--pasto);color:var(--palha);border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr)}
+.numeros>div{padding:clamp(22px,3vw,40px);border-left:1px solid rgba(244,238,220,.2)}
+.numeros>div:first-child{border-left:0}
+.numeros b{display:block;font:700 clamp(52px,6vw,88px)/.9 var(--display);color:var(--capim);margin-bottom:10px}
+.numeros span{font-size:16px;color:#DCE6C9;line-height:1.35;display:block}
+.numeros b span{display:inline;font:inherit;color:inherit}
+.trilhas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,56px)}
+.trilhas article{border-top:3px solid var(--ocre);padding-top:16px}
+.trilhas h3{margin-bottom:8px}
+.trilhas p{font-size:17px}
 
 /* IA */
 #ia{background:var(--mata);color:var(--palha);position:relative}
@@ -253,13 +251,14 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
   .creds ul{grid-template-columns:1fr 1fr}
   .creds li{border-left:0;border-top:1px solid rgba(244,238,220,.18);padding:16px 10px 16px 0}
   .creds li:nth-child(-n+2){border-top:0}
+  .numeros{grid-template-columns:1fr 1fr}
+  .numeros>div:nth-child(3){border-left:0}
+  .numeros>div:nth-child(n+3){border-top:1px solid rgba(244,238,220,.2)}
+  .trilhas{grid-template-columns:1fr}
+  .selo2{right:8px}
   .intro,.frente,.frente.inv,.sistema,.sobre,.ia-grid,.contato{grid-template-columns:1fr}
   .frente.inv .fotos{order:0}
-  .passos{grid-template-columns:1fr;padding-top:0;gap:40px}
-  .passos::before,.passos::after{display:none}
-  .passo{padding-left:44px}
-  .passo .mourao{top:0;height:100%;width:12px;border-radius:6px}
-  .passo .n{top:0;left:0;display:none}
+  .passos{grid-template-columns:1fr;gap:36px}
   .zap-fixo{display:grid}
 }
 @media (max-width:560px){
@@ -280,8 +279,8 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.topicos button{transition:none}
-  .cerca .f{animation:none;transform:none}
-  .cerca .i{animation:none;opacity:1}
+  .faixa div{animation:none}
+  .hero-foto img{animation:none}
   .digita i{animation:none}
 }
 </style>
@@ -317,22 +316,20 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
     </div>
     <div class="hero-foto">
       <img src="img/hero.jpg" alt="Gustavo sorrindo no curral, com o gado nelore ao fundo" width="985" height="800" fetchpriority="high">
+      <div class="selo"><b>8º período</b>de Agronomia, e já no campo</div>
     </div>
   </div>
-  <div class="cerca" aria-hidden="true">
-    <span class="f f1"></span><span class="f f2"></span>
-    <span class="m" style="left:4%"></span><span class="m" style="left:34%"></span><span class="m" style="left:66%"></span><span class="m" style="left:95%"></span>
-    <span class="i i1" style="left:calc(4% - 0px)"></span><span class="i i2" style="left:calc(34% - 0px)"></span><span class="i i1" style="left:calc(66% - 0px)"></span><span class="i i2" style="left:calc(95% - 0px)"></span>
-  </div>
 </div>
+
+<div class="faixa" aria-hidden="true"><div><span>Pasto</span><span>Rebanho</span><span>Sanidade</span><span>Nutrição animal</span><span>Solo</span><span>Soja</span><span>Milho</span><span>Sorgo</span><span>Plantadeira</span><span>Colheita</span><span>Gestão da fazenda</span><span>Pasto</span><span>Rebanho</span><span>Sanidade</span><span>Nutrição animal</span><span>Solo</span><span>Soja</span><span>Milho</span><span>Sorgo</span><span>Plantadeira</span><span>Colheita</span><span>Gestão da fazenda</span></div></div>
 
 <div class="creds">
   <div class="wrap">
     <ul>
       <li><b>Técnico Agropecuário</b>formado pelo IFTO</li>
-      <li><b>Agronomia</b>graduando, 6º período</li>
-      <li><b>2 anos no Senar</b>como técnico de campo</li>
-      <li><b>SLC Agrícola</b>passagem pela empresa</li>
+      <li><b><span data-n="8">8</span>º período</b>de Agronomia</li>
+      <li><b>Consultor técnico</b>do Senar</li>
+      <li><b><span data-n="2,5">2,5</span> anos</b>na SLC Agrícola</li>
       <li><b>Vacinador de brucelose</b>cadastrado</li>
     </ul>
   </div>
@@ -391,9 +388,9 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
   <div class="wrap">
     <h2 style="max-width:12em">Do diagnóstico ao acompanhamento de perto</h2>
     <div class="passos">
-      <div class="passo"><span class="mourao"></span><span class="n">1</span><h3>Diagnóstico</h3><p>Visita à propriedade e leitura de solo, pastagem, área agrícola e rebanho.</p></div>
-      <div class="passo"><span class="mourao"></span><span class="n">2</span><h3>Planejamento</h3><p>Plano de ação, plano de manejo, controle sanitário, nutrição animal e cronograma operacional.</p></div>
-      <div class="passo"><span class="mourao"></span><span class="n">3</span><h3>Acompanhamento</h3><p>Presença no campo no plantio, nas aplicações, na colheita e nos ajustes de rota.</p></div>
+      <div class="passo"><span class="n">1</span><h3>Diagnóstico</h3><p>Visita à propriedade e leitura de solo, pastagem, área agrícola e rebanho.</p></div>
+      <div class="passo"><span class="n">2</span><h3>Planejamento</h3><p>Plano de ação, plano de manejo, controle sanitário, nutrição animal e cronograma operacional.</p></div>
+      <div class="passo"><span class="n">3</span><h3>Acompanhamento</h3><p>Presença no campo no plantio, nas aplicações, na colheita e nos ajustes de rota.</p></div>
     </div>
 
     <div class="sistema">
@@ -422,18 +419,31 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
 </section>
 
 <section id="sobre">
-  <div class="wrap sobre">
-    <img src="img/gustavo-soja.jpg" alt="Gustavo apontando para a lavoura de soja, com o morro ao fundo" width="520" height="420" loading="lazy">
-    <div>
-      <h2>Formação técnica, campo de verdade e a vivência de quem também produz</h2>
-      <p>O Gustavo conhece a rotina e o custo de cada decisão porque vive isso na própria atividade rural.</p>
-      <dl class="ficha">
-        <div><dt>Formação</dt><dd>Técnico Agropecuário pelo IFTO e graduando em Agronomia, 6º período</dd></div>
-        <div><dt>Experiência</dt><dd>2 anos como técnico do Senar e passagem pela SLC Agrícola</dd></div>
-        <div><dt>Registro</dt><dd>Vacinador de brucelose cadastrado</dd></div>
-        <div><dt>Na prática</dt><dd>Produtor rural, com fazenda e rebanho próprios</dd></div>
-      </dl>
-      <a class="btn btn-pasto" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20conversar%20sobre%20a%20minha%20propriedade." rel="noopener">Conversar com o Gustavo</a>
+  <div class="wrap">
+    <div class="sobre">
+      <div class="sobre-foto">
+        <img src="img/gustavo-soja.jpg" alt="Gustavo apontando para a lavoura de soja, com o morro ao fundo" width="520" height="420" loading="lazy">
+        <div class="selo2"><b>8º</b>período de Agronomia</div>
+      </div>
+      <div>
+        <h2>Quem é o Gustavo</h2>
+        <p class="grande">Técnico agropecuário, quase agrônomo, consultor técnico do Senar e produtor rural. Ele aprendeu a teoria na escola e na faculdade, a lavoura em grandes áreas e a rotina de verdade na própria fazenda.</p>
+        <p>Por isso fala a língua de quem produz e sabe o custo de cada decisão no pasto, no rebanho e na lavoura.</p>
+        <a class="btn btn-pasto" href="https://wa.me/5563992549769?text=Ol%C3%A1%2C%20Gustavo!%20Quero%20conversar%20sobre%20a%20minha%20propriedade." rel="noopener">Conversar com o Gustavo</a>
+      </div>
+    </div>
+
+    <div class="numeros">
+      <div><b><span data-n="8">8</span>º</b><span>período de Agronomia, em formação</span></div>
+      <div><b><span data-n="2,5">2,5</span></b><span>anos de SLC Agrícola, no campo de grandes áreas</span></div>
+      <div><b>Senar</b><span>consultor técnico, orientando produtores</span></div>
+      <div><b>IFTO</b><span>Técnico Agropecuário</span></div>
+    </div>
+
+    <div class="trilhas">
+      <article><h3>No Senar</h3><p>Como consultor técnico, levou orientação direta para dentro das propriedades e aprendeu a conversar com produtores de todos os tamanhos.</p></article>
+      <article><h3>Na SLC Agrícola</h3><p>Dois anos e meio na rotina de uma das maiores empresas agrícolas do país, onde plantio, aplicação e colheita têm hora, método e número.</p></article>
+      <article><h3>Na própria fazenda</h3><p>Produtor rural com rebanho próprio e vacinador de brucelose cadastrado. Cada recomendação passa pelo teste de quem paga a conta.</p></article>
     </div>
   </div>
 </section>
@@ -528,7 +538,6 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
 </section>
 </main>
 
-<div class="fio" aria-hidden="true"></div>
 <footer>
   <div class="wrap foot">
     <img src="img/logo-reversa.svg" alt="GFB Consultoria Rural" width="146" height="44">
@@ -541,6 +550,15 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
 </a>
 
 <script>
+(function(){
+  var els=document.querySelectorAll('[data-n]');
+  function conta(el){var alvo=parseFloat(el.getAttribute('data-n').replace(',','.')),dec=el.getAttribute('data-n').indexOf(',')>-1,t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1),v=alvo*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(1).replace('.',','):Math.round(v);if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){conta(e.target);io.unobserve(e.target);}});},{threshold:.6});
+    els.forEach(function(e){io.observe(e);});
+  }
+})();
 (function(){
   var ZAP='5563992549769', MAX=8, LS='gfb_lead_v1';
   var $=function(id){return document.getElementById(id)};

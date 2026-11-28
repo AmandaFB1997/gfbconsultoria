@@ -29,3 +29,5 @@ Site do Gustavo Ferreira Barbosa. O produtor se cadastra, o cadastro vai para o 
 - A IA orienta de forma geral. Ela não receita dose de medicamento nem de defensivo e não fecha diagnóstico (regra no `api/chat.js`).
 
 Publicado na Vercel (AFBTech).
+
+Chaves configuradas.

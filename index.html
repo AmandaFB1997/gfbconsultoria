@@ -9,7 +9,7 @@
 <meta property="og:title" content="GFB Consultoria Rural">
 <meta property="og:description" content="Do pasto à área agrícola, com acompanhamento de perto. Dianópolis, TO.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://gfbconsultoria.online/img/hero.jpg">
+<meta property="og:image" content="https://gfbconsultoria.online/img/hero-soja.jpg">
 <link rel="icon" type="image/svg+xml" href="img/simbolo.svg">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -71,9 +71,9 @@ header{position:sticky;top:0;z-index:30;background:rgba(244,238,220,.96);backdro
 .hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .hero-foto{position:relative;min-height:340px}
 .hero-foto{overflow:hidden}
-.hero-foto img{animation:kb 18s ease-out both;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:8% 40%}
+.hero-foto img{animation:kb 18s ease-out both;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%}
 .hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--mata) 0%,rgba(27,58,34,.25) 9%,rgba(27,58,34,0) 24%),linear-gradient(0deg,rgba(27,58,34,.75) 0%,rgba(27,58,34,0) 34%)}
-.selo{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(244,238,220,.95);color:var(--mata);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.25;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.selo{position:absolute;right:20px;top:20px;z-index:2;background:rgba(244,238,220,.95);color:var(--mata);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.25;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 .selo b{display:block;font:700 30px/1 var(--display);color:var(--pasto)}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 .local{font-size:16px;font-weight:500;color:var(--capim);letter-spacing:.01em}
@@ -105,6 +105,11 @@ section{padding:clamp(64px,9vw,120px) 0}
 .fotos .g{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:var(--raio)}
 .fotos .p{position:absolute;right:-14px;bottom:0;width:44%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--raio);border:6px solid var(--palha);box-shadow:0 14px 30px -14px rgba(58,42,29,.45)}
 .frente.inv .fotos .p{right:auto;left:-14px}
+.fotos .p.vid{aspect-ratio:9/16;width:34%;height:auto;object-fit:cover;background:var(--mata)}
+.fotos:has(.vid){padding-bottom:0;margin-bottom:0}
+.fotos:has(.vid) .g{aspect-ratio:4/3.6}
+.fotos:has(.vid) .p{bottom:-70px;right:-14px}
+.frente.inv:has(.vid){padding-bottom:clamp(90px,10vw,130px)}
 .frente .corpo>p{margin:14px 0 26px;font-size:19px;max-width:30em}
 .itens{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
 .itens li{padding:12px 0;border-top:1px solid var(--linha);font-size:17px;line-height:1.35}
@@ -143,7 +148,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 /* quem é o Gustavo */
 .sobre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .sobre-foto{position:relative}
-.sobre-foto img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:var(--raio)}
+.sobre-foto img{width:100%;height:auto;aspect-ratio:1/.9;object-fit:cover;object-position:6% 40%;border-radius:var(--raio)}
 .selo2{position:absolute;right:-18px;top:28px;background:var(--ocre);color:var(--terra);border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.2;box-shadow:0 18px 30px -16px rgba(58,42,29,.6);transform:rotate(-3deg)}
 .selo2 b{display:block;font:700 54px/.9 var(--display)}
 .sobre h2{margin-bottom:22px}
@@ -159,6 +164,12 @@ section{padding:clamp(64px,9vw,120px) 0}
 .trilhas article{border-top:3px solid var(--ocre);padding-top:16px}
 .trilhas h3{margin-bottom:8px}
 .trilhas p{font-size:17px}
+
+.campo{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:clamp(16px,3vw,32px);margin-top:clamp(40px,6vw,72px);align-items:end}
+.campo figure{margin:0}
+.campo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--raio)}
+.campo figcaption{margin-top:10px;font-size:15px;color:var(--pasto);font-weight:600}
+.campo-txt{font:700 clamp(30px,3.4vw,46px)/1 var(--display);color:var(--pasto);padding-bottom:36px}
 
 /* IA */
 #ia{background:var(--mata);color:var(--palha);position:relative}
@@ -255,6 +266,8 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
   .numeros>div:nth-child(3){border-left:0}
   .numeros>div:nth-child(n+3){border-top:1px solid rgba(244,238,220,.2)}
   .trilhas{grid-template-columns:1fr}
+  .campo{grid-template-columns:1fr 1fr}
+  .campo-txt{grid-column:1/-1;order:-1;padding-bottom:0}
   .selo2{right:8px}
   .intro,.frente,.frente.inv,.sistema,.sobre,.ia-grid,.contato{grid-template-columns:1fr}
   .frente.inv .fotos{order:0}
@@ -315,7 +328,7 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
       </div>
     </div>
     <div class="hero-foto">
-      <img src="img/hero.jpg" alt="Gustavo sorrindo no curral, com o gado nelore ao fundo" width="985" height="800" fetchpriority="high">
+      <img src="img/hero-soja.jpg" alt="Gustavo sorrindo e apontando para a lavoura de soja, com o morro do Tocantins ao fundo" width="1200" height="1600" fetchpriority="high">
       <div class="selo"><b>8º período</b>de Agronomia, e já no campo</div>
     </div>
   </div>
@@ -377,8 +390,8 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
         </ul>
       </div>
       <div class="fotos">
-        <img class="g" src="img/soja-morro.jpg" alt="Lavoura de soja com o morro do Tocantins ao fundo" width="860" height="410" loading="lazy">
-        <img class="p" src="img/solo.jpg" alt="Solo preparado para plantio, com linhas de sulco e palhada" width="860" height="415" loading="lazy">
+        <img class="g" src="img/solo.jpg" alt="Solo preparado para plantio, com linhas de sulco e palhada" width="860" height="415" loading="lazy">
+        <video class="p vid" src="img/plantio.mp4" poster="img/plantio-poster.jpg" muted loop playsinline preload="none" aria-label="Plantadeira trabalhando em área de lavoura" width="540" height="960"></video>
       </div>
     </article>
   </div>
@@ -422,7 +435,7 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
   <div class="wrap">
     <div class="sobre">
       <div class="sobre-foto">
-        <img src="img/gustavo-soja.jpg" alt="Gustavo apontando para a lavoura de soja, com o morro ao fundo" width="520" height="420" loading="lazy">
+        <img src="img/hero.jpg" alt="Gustavo sorrindo no curral, com o gado nelore ao fundo" width="985" height="800" loading="lazy">
         <div class="selo2"><b>8º</b>período de Agronomia</div>
       </div>
       <div>
@@ -444,6 +457,11 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
       <article><h3>No Senar</h3><p>Em 2 anos como consultor técnico, levou orientação direta para dentro das propriedades e aprendeu a conversar com produtores de todos os tamanhos.</p></article>
       <article><h3>Na SLC Agrícola</h3><p>Dois anos e meio na rotina de uma das maiores empresas agrícolas do país, onde plantio, aplicação e colheita têm hora, método e número.</p></article>
       <article><h3>Na própria fazenda</h3><p>Produtor rural com rebanho próprio e vacinador de brucelose cadastrado. Cada recomendação passa pelo teste de quem paga a conta.</p></article>
+    </div>
+    <div class="campo">
+      <figure><img src="img/campo-topografia.jpg" alt="Gustavo medindo com um teodolito em campo" width="900" height="1125" loading="lazy"><figcaption>Medição com teodolito</figcaption></figure>
+      <figure><img src="img/campo-manejo.jpg" alt="Manejo de um bezerro no curral, com o rebanho ao fundo" width="900" height="1125" loading="lazy"><figcaption>Manejo do rebanho no curral</figcaption></figure>
+      <p class="campo-txt">Do aparelho de precisão ao curral, o trabalho é o mesmo: olhar de perto, medir e decidir com o produtor.</p>
     </div>
   </div>
 </section>
@@ -550,6 +568,13 @@ footer{background:var(--mata);color:#DCE6C9;padding:44px 0 36px;font-size:15px}
 </a>
 
 <script>
+(function(){
+  var v=document.querySelector('video.vid'); if(!v) return;
+  var reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  v.addEventListener('click',function(){if(v.paused)v.play();else v.pause();});
+  if(reduz||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);
+})();
 (function(){
   var els=document.querySelectorAll('[data-n]');
   function conta(el){var alvo=parseFloat(el.getAttribute('data-n').replace(',','.')),dec=el.getAttribute('data-n').indexOf(',')>-1,t0=null;
